@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Boba Contoh – Sip. Customise. Done. (Demo)</title>
+<meta name="description" content="Sample design for a bubble tea shop. Demo by HStudio." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { cream: "#FFF6EC", taro: "#CDB4F6", matcha: "#BFE3B4", sugar: "#8C5A3C", peach: "#FFB38A", ink: "#3A2418", taroD: "#6B4FA8", matchaD: "#3F7A3A" },
+      fontFamily: { display: ['"Baloo 2"', "ui-rounded", "system-ui", "sans-serif"], body: ["Nunito", "system-ui", "sans-serif"] }
+    } }
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: Nunito, system-ui, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; background-color: #F1E4E8; background-image: linear-gradient(160deg, #E8DCF0 0%, #EFE3EA 38%, #F6E5DE 72%, #F9E6DD 100%); color: #3A2418; overflow-x: hidden; }
+  html { background: #F1E4E8; }
+  .font-display { font-family: "Baloo 2", ui-rounded, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .card { background: #fff; border-radius: 1.5rem; box-shadow: 0 6px 24px -10px rgba(140, 90, 60, .28); transition: transform .2s ease, box-shadow .2s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -10px rgba(140, 90, 60, .38); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 800; border-radius: 999px; transition: transform .15s ease, filter .15s ease; min-height: 44px; padding: 0 1.25rem; }
+  .btn:hover { filter: brightness(1.04); }
+  .btn:active { transform: scale(.95); }
+  .btn:focus-visible, .pill:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #6B4FA8; outline-offset: 2px; }
+  .btn-main { background: #8C5A3C; color: #fff; }
+  .btn-peach { background: #FFB38A; color: #3A2418; }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+  .pill { border-radius: 999px; padding: .5rem 1rem; font-weight: 800; font-size: .875rem; border: 2px solid transparent; background: #fff; color: #3A2418; min-height: 40px; transition: transform .15s ease, background .15s ease; white-space: nowrap; }
+  .pill:active { transform: scale(.94); }
+  .pill[aria-pressed="true"], .pill[aria-checked="true"] { background: #8C5A3C; color: #fff; }
+  .chip { border: 2px solid #E9D9C8; background: #fff; }
+  .chip[aria-checked="true"] { border-color: #6B4FA8; background: #CDB4F6; color: #3A2418; }
+  .ph { position: absolute; left: 6px; bottom: 6px; font-size: 9px; font-weight: 800; letter-spacing: .02em; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,.85); color: #6b5446; }
+  .imgbox { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .imgbox > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .imgbox .em { font-size: 2rem; }
+  /* floating bubbles */
+  .bubble { position: absolute; border-radius: 999px; background: radial-gradient(circle at 30% 30%, #fff, rgba(205,180,246,.55) 60%, rgba(205,180,246,.25)); animation: floaty 7s ease-in-out infinite; pointer-events: none; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) translateX(0); } 50% { transform: translateY(-22px) translateX(8px); } }
+  @keyframes pop { 0% { transform: scale(.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes sheet { 0% { transform: translateY(40px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .sheet { animation: sheet .22s ease-out; }
+  .bump { animation: pop .25s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .bubble, .sheet, .bump, .cupfloat, .hchip, .herofloat { animation: none !important; } html { scroll-behavior: auto; } .card:hover { transform: none; } }
+  .modal { position: fixed; inset: 0; z-index: 60; display: none; }
+  .modal.open { display: flex; }
+  .scrim { position: absolute; inset: 0; background: rgba(58, 36, 24, .55); }
+  .scroll-y { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  #mnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid #EBDCCB; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  #mnav a, #mnav button { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; color: #6b5446; padding: 6px 0; border-radius: 14px; min-height: 48px; position: relative; }
+  #mnav .on { background: #CDB4F6; color: #3A2418; }
+  .nb { position: absolute; top: 0; right: 22%; min-width: 16px; height: 16px; border-radius: 999px; background: #8C5A3C; color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 3px; }
+  @media (min-width: 768px) { #mnav { display: none; } }
+  #hsCta { position: fixed; z-index: 45; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); max-width: 248px; opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+  #hsCta.show { opacity: 1; transform: none; pointer-events: auto; }
+  @media (min-width: 768px) { #hsCta { right: 20px; bottom: 20px; max-width: 250px; } }
+  h1, h2, h3 { text-wrap: balance; }
+  #demoBanner { font-size: 12px !important; padding: 6px 14px !important; }
+  .cupfloat { animation: cupfloat 5s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes cupfloat { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-10px) rotate(-2deg); } }
+  .hchip { position: absolute; background: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 12px; box-shadow: 0 8px 20px -8px rgba(107,79,168,.45); white-space: nowrap; animation: floaty 6s ease-in-out infinite; }
+  #heroStage canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; animation: fadein .7s ease both; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  .herofloat { animation: herofloat 6.5s ease-in-out infinite; will-change: transform; }
+  @keyframes herofloat { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-14px) rotate(1.2deg); } }
+  #heroPhoto { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); transition: transform .25s ease-out; }
+  .tile-art > svg { filter: drop-shadow(0 6px 8px rgba(140,90,60,.22)); }
+  .cat-scroll { display: flex; gap: .5rem; overflow-x: auto; padding: .25rem 1rem .75rem; margin: 0 -1rem; scrollbar-width: none; }
+  .cat-scroll::-webkit-scrollbar { display: none; }
+  main { padding-bottom: 92px; }
+  @media (min-width: 768px) { main { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<div id="demoBanner" style="background:#fff3cd;color:#664d03;padding:8px 16px;text-align:center;font:700 13px/1.4 system-ui,sans-serif" data-i18n="banner">DEMO ONLY – a sample design by HStudio. Not a real shop.</div>
+
+<header class="sticky top-0 z-40 backdrop-blur border-b border-[#DCCBD9]" style="background:rgba(236,224,238,.9)">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <a href="#top" class="flex items-center gap-2 min-w-0">
+      <span id="logoCup" class="w-9 h-9 rounded-full bg-taro flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true"></span>
+      <span class="font-display font-extrabold text-[16px] sm:text-xl text-sugar whitespace-nowrap max-[349px]:sr-only" id="brandName">Boba Contoh</span>
+    </a>
+    <div class="flex items-center gap-1 sm:gap-3">
+      <div id="langSwitch" role="group" aria-label="Language" class="flex bg-white rounded-full p-0.5 shadow-sm">
+        <button type="button" class="pill !px-2 !min-h-[32px] !py-1 !text-xs" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="pill !px-2 !min-h-[32px] !py-1 !text-xs" data-lang="bm" aria-pressed="false">BM</button>
+        <button type="button" class="pill !px-2 !min-h-[32px] !py-1 !text-xs" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <button type="button" id="openBagHeader" class="btn btn-main !px-2.5 !min-h-[40px] relative" aria-label="Open bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="headerBadge" class="min-w-[1.25rem] h-5 px-1 rounded-full bg-peach text-ink text-xs flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-8 sm:pt-14 sm:pb-16 grid md:grid-cols-2 gap-4 md:gap-8 items-center relative">
+      <div class="relative z-10">
+        <span class="inline-block bg-matcha text-matchaD text-xs font-extrabold px-3 py-1 rounded-full" data-i18n="heroKicker">Sample bubble tea shop</span>
+        <h1 class="font-display font-extrabold text-[40px] leading-[1.05] sm:text-6xl text-sugar mt-3" data-i18n="heroTitle">Build your perfect cup</h1>
+        <p class="mt-3 text-base sm:text-lg text-ink/80 max-w-md" data-i18n="heroSub">Pick a drink, set the size, ice, sugar and toppings, then send your order on WhatsApp.</p>
+        <p class="font-display font-bold text-taroD text-lg mt-3" data-i18n="tagline">Sip. Customise. Done.</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="#menu" class="btn btn-main" data-i18n="heroCta">Order now</a>
+          <a href="#how" class="btn bg-white text-ink" data-i18n="heroCta2">How it works</a>
+        </div>
+        <p class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-ink/80 bg-white/70 rounded-full pl-2.5 pr-3.5 py-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="heroLoc">Kota Kinabalu, Sabah</span></p>
+      </div>
+      <div id="heroArt" class="relative mx-auto w-full max-w-[440px] aspect-square" role="img" aria-label="3D bubble tea cup"></div>
+    </div>
+  </section>
+
+  <!-- POPULAR -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+    <h2 class="font-display font-extrabold text-3xl text-sugar" data-i18n="popTitle">Suggested picks</h2>
+    <div id="popGrid" class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 scroll-mt-20">
+    <h2 class="font-display font-extrabold text-3xl text-sugar" data-i18n="menuTitle">Full menu</h2>
+    <p class="text-sm text-ink/70 mt-1" data-i18n="menuNote">Sample items and prices in RM. Tap + Add to customise.</p>
+    <div class="mt-4 cat-scroll" id="catTabs" role="tablist"></div>
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="bg-white/40 py-12 scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <h2 class="font-display font-extrabold text-3xl text-sugar" data-i18n="howTitle">How it works</h2>
+      <div class="mt-6 grid sm:grid-cols-3 gap-4">
+        <div class="card p-5"><div class="w-11 h-11 rounded-full bg-taro flex items-center justify-center font-display font-extrabold text-xl">1</div><h3 class="font-display font-bold text-xl mt-3" data-i18n="how1t">Pick</h3><p class="text-sm text-ink/75 mt-1" data-i18n="how1d">Choose a drink from the menu.</p></div>
+        <div class="card p-5"><div class="w-11 h-11 rounded-full bg-matcha flex items-center justify-center font-display font-extrabold text-xl">2</div><h3 class="font-display font-bold text-xl mt-3" data-i18n="how2t">Customise</h3><p class="text-sm text-ink/75 mt-1" data-i18n="how2d">Set size, ice, sugar and toppings.</p></div>
+        <div class="card p-5"><div class="w-11 h-11 rounded-full bg-peach flex items-center justify-center font-display font-extrabold text-xl">3</div><h3 class="font-display font-bold text-xl mt-3" data-i18n="how3t">Send on WhatsApp</h3><p class="text-sm text-ink/75 mt-1" data-i18n="how3d">Check your bag, then open a ready-made message. You press Send.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PICKUP -->
+  <section id="pickup" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 scroll-mt-20">
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="card p-6 sm:p-8" style="background:linear-gradient(135deg,#fff,#F3EAFE)">
+        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-taro flex items-center justify-center text-ink"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h2 class="font-display font-extrabold text-3xl text-sugar" data-i18n="locTitle">Find us</h2></div>
+        <p class="mt-4 font-display font-bold text-2xl text-ink" id="pickLoc">Kota Kinabalu, Sabah</p>
+        <p class="text-sm text-ink/70 mt-1" data-i18n="locNote">Sample location. The street address will be shown here for the real shop.</p>
+        <div class="mt-5 space-y-4 text-sm">
+          <div class="flex items-start gap-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 mt-0.5 text-taroD"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><p class="font-extrabold" data-i18n="hoursTitle">Opening hours (sample)</p><p class="text-ink/80" data-i18n="hoursVal">Daily 11:00 - 21:00</p></div></div>
+          <div class="flex items-start gap-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 mt-0.5 text-taroD"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><div><p class="font-extrabold" data-i18n="pickTitle">Pickup only</p><p class="text-ink/80" data-i18n="pickText">We show a pickup estimate based on how many drinks are in your bag. It is only an estimate; the shop will confirm on WhatsApp.</p></div></div>
+        </div>
+      </div>
+      <div class="grid gap-5 content-start">
+        <div class="card overflow-hidden relative"><svg viewBox="0 0 400 230" class="w-full h-auto block" role="img" aria-label="Sample map"><rect width="400" height="230" fill="#EEF3E8"/><path d="M0 150 C60 130 90 175 160 160 C230 145 250 190 330 175 C360 170 380 178 400 172 L400 230 L0 230Z" fill="#CFE6F5"/><path d="M0 168 C60 148 90 192 160 178 C230 163 250 208 330 193 C360 188 380 196 400 190" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><g fill="#DCE9D0"><rect x="22" y="22" width="86" height="50" rx="12"/><rect x="290" y="24" width="88" height="44" rx="12"/></g><g fill="#F7ECE2"><rect x="130" y="22" width="60" height="38" rx="8"/><rect x="212" y="22" width="58" height="38" rx="8"/><rect x="22" y="92" width="70" height="36" rx="8"/><rect x="112" y="84" width="70" height="44" rx="8"/><rect x="222" y="84" width="60" height="44" rx="8"/><rect x="302" y="88" width="76" height="40" rx="8"/></g><g stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"><path d="M0 76 H400"/><path d="M0 134 H400"/><path d="M118 0 V150"/><path d="M204 0 V150"/><path d="M290 0 V150"/></g><g transform="translate(204 92)"><ellipse cx="0" cy="34" rx="14" ry="4" fill="#3A2418" fill-opacity=".18"/><path d="M0 32 C-22 8 -24 -2 -24 -10 A24 24 0 0 1 24 -10 C24 -2 22 8 0 32Z" fill="#8C5A3C"/><circle cx="0" cy="-10" r="10" fill="#FFF6EC"/><circle cx="0" cy="-10" r="4.5" fill="#CDB4F6"/></g></svg><span class="ph" style="left:10px;bottom:10px;font-size:11px;padding:2px 9px" data-i18n="sampleMap">sample map</span></div>
+        <div class="rounded-3xl bg-matcha/60 p-5">
+          <p class="text-sm font-bold text-matchaD" data-i18n="pickExampleLabel">Example</p>
+          <p class="font-display font-extrabold text-3xl mt-1" id="pickExample">2 drinks: 12-16 min</p>
+          <p class="text-sm mt-1 text-ink/75" data-i18n="pickEstNote">Estimate only - the shop will confirm on WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-sugar text-cream pb-28 md:pb-10 pt-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <p class="font-display font-extrabold text-2xl">Boba Contoh</p>
+    <p class="font-display font-bold text-peach" data-i18n="tagline">Sip. Customise. Done.</p>
+    <p class="text-sm mt-3 opacity-90" data-i18n="footNote">Sample design. The shop name and prices are made up; photos are free stock photos.</p>
+    <p class="text-sm mt-2 opacity-90 inline-flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kota Kinabalu, Sabah</p>
+    <p class="mt-4 font-bold" data-i18n="credit">Demo by @_HSTUDIO24</p>
+  </div>
+</footer>
+
+<!-- mobile bottom nav -->
+<nav id="mnav" aria-label="Quick navigation">
+  <a href="#menu" data-sec="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-1.2 13H8.2L7 7Z"/><path d="M6 7h12"/><path d="M13 7l2-5"/></svg><span data-i18n="navMenu">Menu</span></a>
+  <button type="button" id="mnavBag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span data-i18n="navBag">Bag</span><span id="mnavBadge" class="nb hidden">0</span></button>
+  <a href="#how" data-sec="how"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span data-i18n="navHow">How</span></a>
+  <a href="#pickup" data-sec="pickup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="navPickup">Pickup</span></a>
+</nav>
+
+<!-- floating HStudio CTA -->
+<div id="hsCta" class="hidden">
+  <div class="bg-white rounded-2xl shadow-xl border border-taro p-2 pl-3 flex items-center gap-2">
+    <a id="hsCtaLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-[12px] font-extrabold leading-snug text-ink" data-i18n="ctaText">Want a website like this for your business?</a>
+    <button type="button" id="hsCtaClose" aria-label="Close" class="w-8 h-8 shrink-0 rounded-full bg-cream font-bold text-lg leading-none">×</button>
+  </div>
+</div>
+
+<!-- OPTIONS POPUP -->
+<div id="optModal" class="modal items-end sm:items-center justify-center" aria-hidden="true">
+  <div id="optBackdrop" class="scrim"></div>
+  <div class="sheet relative bg-cream w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] max-h-[92vh] flex flex-col shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="optName">
+    <div class="p-4 pb-3 flex items-start gap-3 border-b border-[#EBDCCB]">
+      <div id="optImg" class="imgbox w-20 h-20 rounded-2xl shrink-0 tile-art"></div>
+      <div class="min-w-0 flex-1">
+        <h3 id="optName" class="font-display font-extrabold text-xl leading-tight">Item</h3>
+        <p id="optPrice" class="font-bold text-sugar">RM 0.00</p>
+      </div>
+      <button type="button" id="optClose" aria-label="Close" class="w-10 h-10 rounded-full bg-white font-bold text-xl leading-none shrink-0">×</button>
+    </div>
+    <div class="scroll-y p-4 space-y-5 flex-1">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold" data-i18n="qty">Quantity</span>
+        <div class="flex items-center gap-3 bg-white rounded-full p-1">
+          <button type="button" id="optMinus" class="w-10 h-10 rounded-full bg-cream font-extrabold text-xl" aria-label="-">−</button>
+          <span id="optQty" class="w-6 text-center font-extrabold text-lg">1</span>
+          <button type="button" id="optPlus" class="w-10 h-10 rounded-full bg-taro font-extrabold text-xl" aria-label="+">+</button>
+        </div>
+      </div>
+      <div id="optGroups" class="space-y-5"></div>
+      <div>
+        <label for="optNote" class="font-extrabold block mb-1.5" data-i18n="noteLabel">Instructions (optional)</label>
+        <textarea id="optNote" rows="2" maxlength="140" class="w-full rounded-2xl border-2 border-[#E9D9C8] bg-white p-3 text-[16px]" data-i18n-ph="notePh" placeholder="e.g. less pearls"></textarea>
+      </div>
+      <p class="text-xs text-ink/60" data-i18n="sampleOpts">Sample options and prices.</p>
+    </div>
+    <div class="p-4 border-t border-[#EBDCCB] bg-cream rounded-b-[2rem]" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
+      <button type="button" id="optConfirm" class="btn btn-main w-full text-lg"><span id="optConfirmLabel">Add to bag</span><span aria-hidden="true">·</span><span id="optTotal">RM 0.00</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- BAG DRAWER -->
+<div id="bagModal" class="modal items-end md:items-stretch justify-center md:justify-end" aria-hidden="true">
+  <div id="bagBackdrop" class="scrim"></div>
+  <aside class="sheet relative bg-cream w-full md:w-[440px] rounded-t-[2rem] md:rounded-none max-h-[92vh] md:max-h-none flex flex-col shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+    <div class="p-4 flex items-center justify-between border-b border-[#EBDCCB]">
+      <h2 id="bagTitle" class="font-display font-extrabold text-2xl text-sugar" data-i18n="bagTitle">Your bag</h2>
+      <button type="button" id="bagClose" aria-label="Close" class="w-10 h-10 rounded-full bg-white font-bold text-xl leading-none">×</button>
+    </div>
+    <div class="scroll-y flex-1 p-4 space-y-4">
+      <div id="bagList" class="space-y-3"></div>
+      <div id="bagCheckout" class="hidden space-y-4">
+        <div class="rounded-2xl bg-matcha/60 p-4">
+          <p class="text-xs font-extrabold text-matchaD uppercase tracking-wide" data-i18n="pickEstLabel">Pickup estimate</p>
+          <p id="bagEst" class="font-display font-extrabold text-3xl">12-16 min</p>
+          <p class="text-xs text-ink/75" data-i18n="pickEstNote">Estimate only - the shop will confirm on WhatsApp.</p>
+        </div>
+        <div>
+          <label for="custName" class="font-extrabold text-sm block mb-1" data-i18n="yourName">Your name</label>
+          <input id="custName" type="text" autocomplete="name" maxlength="40" class="w-full rounded-2xl border-2 border-[#E9D9C8] bg-white px-3 h-12 text-[16px]" />
+        </div>
+        <div>
+          <label for="custPhone" class="font-extrabold text-sm block mb-1" data-i18n="yourPhone">Phone (optional)</label>
+          <input id="custPhone" type="tel" autocomplete="tel" maxlength="20" inputmode="tel" class="w-full rounded-2xl border-2 border-[#E9D9C8] bg-white px-3 h-12 text-[16px]" />
+        </div>
+        <p class="text-sm font-bold text-taroD" data-i18n="pickupOnly">Pickup only</p>
+        <p id="bagError" role="alert" class="hidden text-sm font-bold text-[#8F2D22] bg-[#FBEAE8] rounded-2xl px-3 py-2"></p>
+      </div>
+    </div>
+    <div id="bagFoot" class="hidden p-4 border-t border-[#EBDCCB] space-y-3" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
+      <div class="flex items-center justify-between font-extrabold text-lg"><span data-i18n="subtotal">Subtotal</span><span id="bagSubtotal">RM 0.00</span></div>
+      <button type="button" id="reviewBtn" class="btn btn-main w-full text-lg" data-i18n="review">Review order</button>
+    </div>
+  </aside>
+</div>
+
+<!-- SUMMARY / WHATSAPP PREVIEW -->
+<div id="sumModal" class="modal items-end sm:items-center justify-center" style="z-index:70" aria-hidden="true">
+  <div id="sumBackdrop" class="scrim"></div>
+  <div class="sheet relative bg-cream w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] max-h-[92vh] flex flex-col shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+    <div class="p-4 flex items-center justify-between border-b border-[#EBDCCB]">
+      <h2 id="sumTitle" class="font-display font-extrabold text-2xl text-sugar" data-i18n="sumTitle">Your WhatsApp message</h2>
+      <button type="button" id="sumClose" aria-label="Close" class="w-10 h-10 rounded-full bg-white font-bold text-xl leading-none">×</button>
+    </div>
+    <div class="scroll-y p-4 space-y-3 flex-1">
+      <p class="text-sm text-ink/80" data-i18n="sumHint">Nothing is sent automatically. The button opens WhatsApp with this message and you press Send.</p>
+      <pre id="sumText" class="whitespace-pre-wrap break-words text-[13px] leading-relaxed bg-[#E7F8D9] rounded-2xl p-4 font-body border border-matcha"></pre>
+    </div>
+    <div class="p-4 border-t border-[#EBDCCB] flex gap-3" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
+      <button type="button" id="sumBack" class="btn bg-white text-ink" data-i18n="back">Back</button>
+      <a id="sendWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-main flex-1" data-i18n="openWa">Open WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<div id="toast" aria-live="polite" class="fixed left-1/2 -translate-x-1/2 z-[80] pointer-events-none px-4 py-2 rounded-full bg-ink text-cream text-sm font-bold opacity-0 transition-opacity" style="top:76px"></div>
+
+<script>
+/* ============ CONFIG (edit here) ============ */
+const CONFIG = {
+  SHOP_NAME: "Boba Contoh",
+  LOCATION: "Kota Kinabalu, Sabah",
+  WA_BASE: "https://wa.me/600000000000",           // fake number for the demo
+  HS_WA_BASE: "https://wa.me/601162265708",         // HStudio contact (floating button)
+  HS_WA_TEXT: "Hi HStudio, I'm interested in the Boba Contoh design. Can we talk about a website like this for my business?",
+  HERO_MODE: "image",                              // "image" = AI-generated floating visual (img/hero.jpg), "3d" = real-time 3D cup
+  HERO_IMG: "img/hero.jpg",
+  PREP_BASE: 8,
+  PREP_PER_ITEM: 2,
+  PREP_RANGE: 4,                                    // range width in minutes
+  SIZE_L_EXTRA: 2.00,
+  SUGAR_DEFAULT: 100,
+  REF_PREFIX: "BC",
+  // Real photos, saved in the img/ folder (Unsplash License, see img/CREDITS.md). File name = drink id.
+  PHOTO: (id) => `img/${id}.jpg`
+};
+
+/* ============ DATA ============ */
+const CATS = ["milk", "fruit", "brown", "matcha", "smooth", "top"];
+const CAT_GRAD = {
+  milk: "linear-gradient(135deg,#FFE9D2,#FFB38A)", fruit: "linear-gradient(135deg,#FFD9D0,#FFB38A)",
+  brown: "linear-gradient(135deg,#E9C9AE,#8C5A3C)", matcha: "linear-gradient(135deg,#E3F5D9,#BFE3B4)",
+  smooth: "linear-gradient(135deg,#FFF0B8,#FFB38A)", top: "linear-gradient(135deg,#E6D9FB,#CDB4F6)"
+};
+// n = [EN, BM, 中文]   d = [EN, BM, 中文]
+const ITEMS = [
+  { id: "m1", cat: "milk", price: 6.90, pick: true, n: ["Classic Milk Tea", "Teh Susu Klasik", "经典奶茶"], d: ["Black tea with fresh milk.", "Teh hitam dengan susu.", "红茶加鲜奶。"] },
+  { id: "m2", cat: "milk", price: 7.20, n: ["Jasmine Milk Tea", "Teh Susu Melur", "茉莉奶茶"], d: ["Light floral jasmine tea and milk.", "Teh melur yang ringan dengan susu.", "清香茉莉茶加牛奶。"] },
+  { id: "m3", cat: "milk", price: 7.50, n: ["Oolong Milk Tea", "Teh Susu Oolong", "乌龙奶茶"], d: ["Roasted oolong, smooth milk.", "Oolong panggang, susu lembut.", "烘焙乌龙配顺滑牛奶。"] },
+  { id: "m4", cat: "milk", price: 7.80, n: ["Hokkaido Milk Tea", "Teh Susu Hokkaido", "北海道奶茶"], d: ["Creamy milk tea with a caramel drizzle.", "Teh susu berkrim dengan karamel.", "绵密奶茶配焦糖。"] },
+  { id: "f1", cat: "fruit", price: 7.90, pick: true, n: ["Passionfruit Green Tea", "Teh Hijau Markisa", "百香果绿茶"], d: ["Green tea with passionfruit.", "Teh hijau dengan markisa.", "绿茶加百香果。"] },
+  { id: "f2", cat: "fruit", price: 7.90, n: ["Peach Oolong", "Oolong Pic", "蜜桃乌龙"], d: ["Oolong tea with peach.", "Teh oolong dengan pic.", "乌龙茶加蜜桃。"] },
+  { id: "f3", cat: "fruit", price: 8.50, n: ["Strawberry Lemon Tea", "Teh Strawberi Lemon", "草莓柠檬茶"], d: ["Fresh tea, strawberry and lemon.", "Teh dengan strawberi dan lemon.", "茶底配草莓与柠檬。"] },
+  { id: "f4", cat: "fruit", price: 7.90, n: ["Lychee Iced Tea", "Teh Ais Laici", "荔枝冰茶"], d: ["Iced tea with lychee.", "Teh ais dengan laici.", "冰茶加荔枝。"] },
+  { id: "f5", cat: "fruit", price: 6.90, n: ["Honey Lemon Tea", "Teh Lemon Madu", "蜂蜜柠檬茶"], d: ["Tea with lemon and honey.", "Teh dengan lemon dan madu.", "茶加柠檬与蜂蜜。"] },
+  { id: "b1", cat: "brown", price: 9.50, pick: true, n: ["Brown Sugar Boba Milk", "Susu Boba Gula Perang", "黑糖珍珠鲜奶"], d: ["Fresh milk, brown sugar syrup, pearls.", "Susu, sirap gula perang, mutiara.", "鲜奶、黑糖浆与珍珠。"] },
+  { id: "b2", cat: "brown", price: 8.90, n: ["Brown Sugar Milk Tea", "Teh Susu Gula Perang", "黑糖奶茶"], d: ["Milk tea with brown sugar syrup.", "Teh susu dengan sirap gula perang.", "奶茶加黑糖浆。"] },
+  { id: "b3", cat: "brown", price: 10.50, n: ["Brown Sugar Cheese Foam Tea", "Teh Gula Perang Buih Keju", "黑糖芝士奶盖茶"], d: ["Tea topped with salty cheese foam.", "Teh dengan buih keju masin.", "茶上加咸香芝士奶盖。"] },
+  { id: "b4", cat: "brown", price: 10.90, n: ["Brown Sugar Oat Latte", "Latte Oat Gula Perang", "黑糖燕麦拿铁"], d: ["Oat milk, brown sugar, over ice.", "Susu oat, gula perang, dengan ais.", "燕麦奶、黑糖与冰。"] },
+  { id: "t1", cat: "matcha", price: 9.50, n: ["Matcha Latte", "Latte Matcha", "抹茶拿铁"], d: ["Matcha whisked with milk.", "Matcha dengan susu.", "抹茶加牛奶。"] },
+  { id: "t2", cat: "matcha", price: 9.20, pick: true, n: ["Taro Milk", "Susu Talas", "芋头鲜奶"], d: ["Creamy taro with milk.", "Talas berkrim dengan susu.", "绵密芋泥加鲜奶。"] },
+  { id: "t3", cat: "matcha", price: 10.50, n: ["Matcha Taro Swirl", "Matcha Talas Swirl", "抹茶芋泥双拼"], d: ["Matcha and taro in one cup.", "Matcha dan talas dalam satu cawan.", "抹茶与芋泥同杯。"] },
+  { id: "t4", cat: "matcha", price: 10.90, n: ["Strawberry Matcha", "Matcha Strawberi", "草莓抹茶"], d: ["Matcha over strawberry milk.", "Matcha di atas susu strawberi.", "抹茶配草莓牛奶。"] },
+  { id: "s1", cat: "smooth", price: 9.90, n: ["Mango Smoothie", "Smoothie Mangga", "芒果冰沙"], d: ["Blended mango, milk optional.", "Mangga kisar.", "芒果冰沙。"] },
+  { id: "s2", cat: "smooth", price: 9.90, n: ["Strawberry Smoothie", "Smoothie Strawberi", "草莓冰沙"], d: ["Blended strawberry.", "Strawberi kisar.", "草莓冰沙。"] },
+  { id: "s3", cat: "smooth", price: 9.90, n: ["Pineapple Coconut Smoothie", "Smoothie Nanas Kelapa", "凤梨椰子冰沙"], d: ["Pineapple with coconut milk.", "Nanas dengan santan kelapa.", "凤梨加椰奶。"] },
+  { id: "s4", cat: "smooth", price: 10.50, n: ["Avocado Smoothie", "Smoothie Alpukat", "牛油果冰沙"], d: ["Creamy blended avocado.", "Alpukat kisar berkrim.", "绵滑牛油果冰沙。"] },
+  { id: "s5", cat: "smooth", price: 10.50, n: ["Blueberry Smoothie", "Smoothie Beri Biru", "蓝莓冰沙"], d: ["Blended blueberry.", "Beri biru kisar.", "蓝莓冰沙。"] },
+];
+// Toppings: shown as add-ons in the popup, listed in the "Toppings" tab
+const TOPPINGS = [
+  { id: "pearl", price: 1.50, em: "⚫", n: ["Pearls", "Mutiara", "珍珠"] },
+  { id: "pudding", price: 2.00, em: "🍮", n: ["Pudding", "Puding", "布丁"] },
+  { id: "cheese", price: 3.00, em: "🧀", n: ["Cheese foam", "Buih keju", "芝士奶盖"] },
+  { id: "aloe", price: 2.00, em: "🌿", n: ["Aloe vera", "Lidah buaya", "芦荟"] },
+  { id: "grass", price: 1.50, em: "⬛", n: ["Grass jelly", "Cincau", "仙草"] },
+  { id: "popping", price: 2.00, em: "🔴", n: ["Popping pearls", "Mutiara meletup", "爆爆珠"] }
+];
+const SUGARS = [100, 70, 50, 30, 0];
+const ICES = ["normal", "less", "no"];
+
+/* ============ TRANSLATIONS ============ */
+const L = { en: 0, bm: 1, zh: 2 };
+const T = {
+  banner: ["DEMO ONLY – a sample design by HStudio. Not a real shop. Orders only open a WhatsApp message.", "DEMO SAHAJA – contoh reka bentuk oleh HStudio. Bukan kedai sebenar. Pesanan hanya membuka mesej WhatsApp.", "仅为演示 – HStudio 的样板设计，并非真实店铺。下单只会打开 WhatsApp 消息。"],
+  tagline: ["Sip. Customise. Done.", "Hirup. Pilih. Siap.", "啜饮 · 定制 · 完成"],
+  heroKicker: ["Sample bubble tea shop", "Kedai bubble tea contoh", "样板珍珠奶茶店"],
+  heroTitle: ["Build your perfect cup", "Bina cawan impian anda", "打造你的专属一杯"],
+  heroSub: ["Pick a drink, set the size, ice, sugar and toppings, then send your order on WhatsApp.", "Pilih minuman, tetapkan saiz, ais, gula dan topping, kemudian hantar pesanan melalui WhatsApp.", "选饮品，调整杯型、冰量、糖度和配料，再通过 WhatsApp 发送订单。"],
+  heroCta: ["Order now", "Pesan sekarang", "立即点单"],
+  heroCta2: ["How it works", "Cara ia berfungsi", "使用方法"],
+  heroAi: ["AI-generated sample visual", "Visual contoh dijana AI", "AI 生成的示例图"],
+  locTitle: ["Find us", "Cari kami", "找到我们"],
+  locNote: ["Sample location. The street address will be shown here for the real shop.", "Lokasi contoh. Alamat jalan akan dipaparkan di sini untuk kedai sebenar.", "示例位置。真实店铺的详细地址会显示在这里。"],
+  hoursTitle: ["Opening hours (sample)", "Waktu operasi (contoh)", "营业时间（示例）"],
+  hoursVal: ["Daily 11:00 - 21:00", "Setiap hari 11:00 - 21:00", "每天 11:00 - 21:00"],
+  sampleMap: ["sample map", "peta contoh", "示例地图"],
+  samplePhoto: ["sample photo", "foto contoh", "示例照片"],
+  popTitle: ["Suggested picks", "Cadangan untuk anda", "推荐饮品"],
+  menuTitle: ["Full menu", "Menu penuh", "完整菜单"],
+  menuNote: ["Sample items and prices in RM. Tap + Add to customise.", "Item dan harga contoh dalam RM. Tekan + Tambah untuk pilih.", "示例品项与价格（令吉）。点 + 加入 即可定制。"],
+  cat_milk: ["Milk Tea", "Teh Susu", "奶茶"], cat_fruit: ["Fruit Tea", "Teh Buah", "水果茶"], cat_brown: ["Brown Sugar", "Gula Perang", "黑糖"],
+  cat_matcha: ["Matcha & Taro", "Matcha & Talas", "抹茶与芋头"], cat_smooth: ["Smoothies", "Smoothie", "冰沙"], cat_top: ["Toppings", "Topping", "配料"],
+  add: ["+ Add", "+ Tambah", "+ 加入"],
+  topNote: ["Toppings are added when you customise a drink. Sample prices.", "Topping ditambah semasa anda memilih minuman. Harga contoh.", "配料在定制饮品时加入。示例价格。"],
+  howTitle: ["How it works", "Cara ia berfungsi", "使用方法"],
+  how1t: ["Pick", "Pilih", "选择"], how1d: ["Choose a drink from the menu.", "Pilih minuman daripada menu.", "从菜单选一杯饮品。"],
+  how2t: ["Customise", "Sesuaikan", "定制"], how2d: ["Set size, ice, sugar and toppings.", "Tetapkan saiz, ais, gula dan topping.", "调整杯型、冰量、糖度和配料。"],
+  how3t: ["Send on WhatsApp", "Hantar melalui WhatsApp", "WhatsApp 发送"], how3d: ["Check your bag, then open a ready-made message. You press Send.", "Semak beg anda, kemudian buka mesej yang sudah siap. Anda tekan Hantar.", "确认订单后打开已写好的消息，由你按发送。"],
+  pickTitle: ["Pickup only", "Ambil sendiri sahaja", "仅限自取"],
+  pickText: ["We show a pickup estimate based on how many drinks are in your bag. It is only an estimate; the shop will confirm on WhatsApp.", "Kami tunjukkan anggaran masa ambil mengikut bilangan minuman dalam beg. Ia hanya anggaran; kedai akan sahkan melalui WhatsApp.", "我们按订单杯数显示取餐预估时间。这只是预估，店家会在 WhatsApp 确认。"],
+  pickExampleLabel: ["Example", "Contoh", "示例"],
+  pickEstNote: ["Estimate only - the shop will confirm on WhatsApp.", "Anggaran sahaja - kedai akan sahkan melalui WhatsApp.", "仅为预估 - 店家会在 WhatsApp 确认。"],
+  pickEstLabel: ["Pickup estimate", "Anggaran masa ambil", "取餐预估"],
+  footNote: ["Sample design. The shop name and prices are made up; photos are free stock photos.", "Reka bentuk contoh. Nama kedai dan harga adalah rekaan; foto ialah foto stok percuma.", "样板设计。店名和价格均为虚构；照片为免费图库照片。"],
+  credit: ["Demo by @_HSTUDIO24", "Demo oleh @_HSTUDIO24", "演示由 @_HSTUDIO24 制作"],
+  navMenu: ["Menu", "Menu", "菜单"], navBag: ["Bag", "Beg", "订单"], navHow: ["How", "Cara", "流程"], navPickup: ["Pickup", "Ambil", "自取"],
+  ctaText: ["Want a website like this for your business?", "Mahu laman web seperti ini untuk perniagaan anda?", "想要为你的生意做这样的网站吗？"],
+  qty: ["Quantity", "Kuantiti", "数量"],
+  size: ["Size", "Saiz", "杯型"], sizeM: ["Medium", "Sederhana", "中杯"], sizeL: ["Large", "Besar", "大杯"],
+  ice: ["Ice level", "Tahap ais", "冰量"], ice_normal: ["Normal ice", "Ais biasa", "正常冰"], ice_less: ["Less ice", "Kurang ais", "少冰"], ice_no: ["No ice", "Tanpa ais", "去冰"],
+  sugar: ["Sugar level", "Tahap gula", "糖度"],
+  toppings: ["Toppings (optional)", "Topping (pilihan)", "配料（可选）"],
+  noteLabel: ["Instructions (optional)", "Arahan (pilihan)", "备注（可选）"],
+  notePh: ["e.g. less pearls", "cth. kurang mutiara", "例如：珍珠少一点"],
+  sampleOpts: ["Sample options and prices.", "Pilihan dan harga contoh.", "示例选项与价格。"],
+  addBag: ["Add to bag", "Tambah ke beg", "加入订单"], saveChanges: ["Save changes", "Simpan perubahan", "保存修改"],
+  added: ["Added to bag", "Ditambah ke beg", "已加入订单"],
+  bagTitle: ["Your bag", "Beg anda", "你的订单"],
+  empty: ["Your bag is empty.", "Beg anda kosong.", "订单还是空的。"], browse: ["Browse menu", "Lihat menu", "浏览菜单"],
+  edit: ["Edit", "Ubah", "修改"], remove: ["Remove", "Buang", "删除"],
+  subtotal: ["Subtotal", "Jumlah kecil", "小计"],
+  yourName: ["Your name", "Nama anda", "你的姓名"], yourPhone: ["Phone (optional)", "Telefon (pilihan)", "电话（可选）"],
+  pickupOnly: ["Pickup only", "Ambil sendiri sahaja", "仅限自取"],
+  errName: ["Please enter your name.", "Sila masukkan nama anda.", "请输入你的姓名。"],
+  errEmpty: ["Add a drink first.", "Tambah minuman dahulu.", "请先加入饮品。"],
+  review: ["Review order", "Semak pesanan", "确认订单"],
+  sumTitle: ["Your WhatsApp message", "Mesej WhatsApp anda", "你的 WhatsApp 消息"],
+  sumHint: ["Nothing is sent automatically. The button opens WhatsApp with this message and you press Send.", "Tiada apa dihantar secara automatik. Butang ini membuka WhatsApp dengan mesej ini dan anda tekan Hantar.", "不会自动发送。按钮会打开 WhatsApp 并带上这条消息，由你按发送。"],
+  openWa: ["Open WhatsApp", "Buka WhatsApp", "打开 WhatsApp"], back: ["Back", "Kembali", "返回"],
+  drinks: ["drinks", "minuman", "杯"],
+  // WhatsApp message labels
+  m_title: ["New pickup order", "Pesanan ambil sendiri baru", "新的自取订单"],
+  m_ref: ["Order ref", "Rujukan pesanan", "订单编号"],
+  m_customer: ["Customer", "Pelanggan", "顾客"],
+  m_phone: ["Phone", "Telefon", "电话"],
+  m_pickup: ["Pickup", "Ambil", "取餐方式"], m_pickupVal: ["Pickup at the shop", "Ambil di kedai", "到店自取"],
+  m_est: ["Estimated pickup", "Anggaran masa ambil", "预估取餐时间"],
+  m_items: ["Items", "Item", "品项"], m_note: ["Note", "Nota", "备注"],
+  m_sub: ["Subtotal", "Jumlah kecil", "小计"],
+  m_demo: ["(Sample order from a demo website)", "(Pesanan contoh dari laman web demo)", "（来自演示网站的示例订单）"],
+  min: ["min", "min", "分钟"], sugarWord: ["sugar", "gula", "糖"], mediumShort: ["M", "S", "中"], largeShort: ["L", "B", "大"]
+};
+const tr = (k) => (T[k] ? T[k][L[state.lang]] : k);
+
+
+/* ============ DRINK ART (drawn with SVG, no photos) ============ */
+// per-drink look: a = top colour, b = bottom colour, c = optional second layer, plus flags
+const VIS = {
+  m1: { a: "#E3B58A", b: "#B97E52", pearls: 1, ice: 1, straw: "#8B6BC9" },
+  m2: { a: "#F2E3B4", b: "#DDBD7E", ice: 1, straw: "#7DBE72" },
+  m3: { a: "#D8AE86", b: "#A06F49", ice: 1, straw: "#8B6BC9", extra: "pudding" },
+  f1: { a: "#F6D86E", b: "#A7CC6A", ice: 1, seeds: 1, straw: "#FF9B6B" },
+  f2: { a: "#FFC9A8", b: "#F59A72", ice: 1, straw: "#8B6BC9" },
+  f3: { a: "#FF93A6", b: "#FFD36B", ice: 1, straw: "#7DBE72" },
+  b1: { a: "#FFF3E3", b: "#F5E0C8", tiger: 1, pearls: 1, straw: "#FF9B6B" },
+  b2: { a: "#E8C39C", b: "#8C5A3C", pearls: 1, ice: 1, straw: "#8B6BC9" },
+  b3: { a: "#CE9763", b: "#A56C41", foam: 1, ice: 1, straw: "#7DBE72" },
+  t1: { a: "#C7E8BC", b: "#8FC17F", ice: 1, straw: "#8B6BC9" },
+  t2: { a: "#EBDDFB", b: "#B99CEC", ice: 1, straw: "#FF9B6B" },
+  t3: { a: "#BFE3B4", b: "#B99CEC", split: 1, ice: 1, straw: "#8B6BC9" },
+  s1: { a: "#FFD863", b: "#FFA43A", thick: 1, straw: "#7DBE72" },
+  s2: { a: "#FFA6B8", b: "#F56F90", thick: 1, straw: "#8B6BC9" },
+  s3: { a: "#FFF4B0", b: "#FFFFFF", thick: 1, straw: "#FF9B6B" }
+};
+let _cid = 0;
+function cupSVG(v, o) {
+  o = o || {};
+  const id = "cup" + (++_cid), tops = o.tops || [];
+  const pearls = v.pearls || tops.includes("pearl");
+  const foam = v.foam || tops.includes("cheese");
+  const ice = o.ice ? o.ice !== "no" : !!v.ice;
+  const iceN = o.ice === "less" ? 2 : 3;
+  const body = "M24 58 L96 58 L89 170 Q88 180 78 180 L42 180 Q32 180 31 170 Z";
+  const top = foam ? 86 : 66;
+  let g = `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${v.a}"/><stop offset="1" stop-color="${v.b}"/></linearGradient><clipPath id="${id}c"><path d="${body}"/></clipPath></defs>`;
+  g += `<ellipse cx="60" cy="184" rx="36" ry="4.5" fill="#3A2418" fill-opacity=".14"/>`;
+  g += `<g transform="rotate(7 72 70)"><rect x="68" y="2" width="8" height="130" rx="4" fill="${v.straw}"/><rect x="68" y="2" width="3" height="130" rx="1.5" fill="#fff" fill-opacity=".35"/></g>`;
+  g += `<g clip-path="url(#${id}c)">`;
+  g += `<rect x="20" y="58" width="80" height="124" fill="#fff" fill-opacity=".55"/>`;
+  g += `<rect x="20" y="${top}" width="80" height="${182 - top}" fill="url(#${id}g)"/>`;
+  if (v.split) g += `<path d="M20 ${top} H100 V120 Q80 108 60 122 Q40 136 20 120 Z" fill="${v.a}" fill-opacity=".95"/>`;
+  if (v.tiger) for (let i = 0; i < 6; i++) g += `<path d="M${30 + i * 12} ${top + 4} q${i % 2 ? 4 : -4} 26 ${i % 2 ? -2 : 2} 50 t${i % 2 ? 3 : -3} 44" stroke="#8C5A3C" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if (foam) g += `<path d="M20 64 H100 V84 Q90 92 80 86 Q70 94 60 87 Q50 95 40 87 Q30 92 20 84 Z" fill="#FFF6E2"/><path d="M20 64 H100 V70 H20Z" fill="#fff" fill-opacity=".5"/>`;
+  if (v.seeds) for (const [x, y] of [[40, 80], [58, 74], [76, 84], [50, 96], [70, 100], [38, 108], [84, 112]]) g += `<ellipse cx="${x}" cy="${y}" rx="2.2" ry="3" fill="#3A2418" fill-opacity=".75"/>`;
+  if (ice && !v.thick) {
+    const P = [[36, 80, -10], [64, 74, 12], [50, 104, 6]].slice(0, iceN);
+    for (const [x, y, r] of P) g += `<rect x="${x}" y="${y}" width="22" height="22" rx="5" fill="#fff" fill-opacity=".38" stroke="#fff" stroke-opacity=".6" transform="rotate(${r} ${x + 11} ${y + 11})"/>`;
+  }
+  const slots = [[40, 172], [52, 173], [64, 173], [76, 172], [46, 162], [58, 163], [70, 162], [82, 164], [52, 152], [64, 153], [74, 152]];
+  const extras = tops.filter((t) => t !== "pearl" && t !== "cheese").concat(v.extra ? [v.extra] : []);
+  let si = 0;
+  if (pearls) { for (let i = 0; i < 9; i++) { const [x, y] = slots[i]; g += `<circle cx="${x}" cy="${y}" r="5.4" fill="#3A2418"/><circle cx="${x - 1.6}" cy="${y - 1.8}" r="1.3" fill="#fff" fill-opacity=".55"/>`; } si = 9; }
+  for (const e of extras) {
+    for (let k = 0; k < 3; k++) {
+      const [x, y] = slots[(si + k) % slots.length];
+      if (e === "pudding") g += `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" rx="2.5" fill="#FFD27A" stroke="#E7A73F" stroke-width="1"/>`;
+      else if (e === "aloe") g += `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" rx="2" fill="#D9F2CF" fill-opacity=".9" stroke="#8FC17F" stroke-width="1"/>`;
+      else if (e === "grass") g += `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" rx="2" fill="#2E2A28"/>`;
+      else if (e === "popping") g += `<circle cx="${x}" cy="${y}" r="4.6" fill="#FF6B86"/><circle cx="${x - 1.3}" cy="${y - 1.5}" r="1.2" fill="#fff" fill-opacity=".7"/>`;
+    }
+    si += 3;
+  }
+  g += `</g>`;
+  g += `<path d="${body}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>`;
+  g += `<path d="M34 72 L38 160" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>`;
+  g += `<path d="M18 58 Q18 38 60 36 Q102 38 102 58 Z" fill="#fff" fill-opacity=".6" stroke="#fff" stroke-opacity=".9" stroke-width="1.5"/><rect x="16" y="54" width="88" height="8" rx="4" fill="#fff"/>`;
+  return `<svg viewBox="0 0 120 190" aria-hidden="true" focusable="false">${g}</svg>`;
+}
+function photoImg(item, eager) {
+  return `<img src="${CONFIG.PHOTO(item.id)}" alt="${esc(nameOf(item))} (sample photo)" width="800" height="800" loading="${eager ? "eager" : "lazy"}" decoding="async" style="opacity:0;transition:opacity .4s ease" onload="this.style.opacity=1" onerror="var p=this.parentElement,l=p.querySelector('.ph');if(l)l.remove();this.remove()">`;
+}
+function drinkArt(cls, item) {
+  return `<div class="imgbox tile-art ${cls}" style="background:${CAT_GRAD[item.cat]}">${photoImg(item)}<span class="ph">${esc(tr("samplePhoto"))}</span></div>`;
+}
+function topIcon(id, px) {
+  px = px || 40;
+  const hl = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".6"/>`;
+  const ball = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${hl(x - r * 0.35, y - r * 0.38, r * 0.28)}`;
+  const art = {
+    pearl: `<ellipse cx="24" cy="42" rx="17" ry="3" fill="#3A2418" fill-opacity=".14"/>${ball(15, 31, 9, "#2A1710")}${ball(33, 31, 9, "#2A1710")}${ball(24, 17, 9, "#1D100A")}`,
+    pudding: `<ellipse cx="24" cy="40" rx="19" ry="4" fill="#E9D9C8"/><path d="M11 38 L14 22 Q24 16 34 22 L37 38 Z" fill="#FFD27A" stroke="#E7A73F" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 23 Q24 10 35 23 Q31 31 29 25 Q27 33 24 26 Q21 32 19 25 Q16 30 13 23Z" fill="#A5642C"/>${hl(19, 17, 2)}`,
+    cheese: `<path d="M12 23 L15.5 43 H32.5 L36 23Z" fill="#E4B27C" stroke="#C98B55" stroke-width="1.5" stroke-linejoin="round"/><g fill="#FFF6E2" stroke="#EAD9BB" stroke-width="1.2"><circle cx="15" cy="20" r="6.5"/><circle cx="24" cy="15" r="8.5"/><circle cx="33" cy="20" r="6.5"/><rect x="11" y="19" width="26" height="6" rx="3" stroke="none"/></g><g fill="#C9A56B"><circle cx="20" cy="14" r="1"/><circle cx="28" cy="18" r="1"/><circle cx="14" cy="21" r="1"/></g>`,
+    aloe: `<g stroke="#8FC17F" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="23" width="17" height="17" rx="4.5" fill="#D9F2CF"/><rect x="25" y="19" width="17" height="17" rx="4.5" fill="#CBEBBF" transform="rotate(8 33 27)"/><rect x="15" y="9" width="17" height="17" rx="4.5" fill="#E4F7DB" transform="rotate(-6 23 17)"/></g><path d="M11 27 H15 M29 23 H33 M19 13 H23" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-opacity=".8"/>`,
+    grass: `<g stroke="#4A433F" stroke-width="1.4" stroke-linejoin="round"><rect x="7" y="24" width="17" height="17" rx="4" fill="#2E2A28"/><rect x="25" y="22" width="16" height="16" rx="4" fill="#38322F" transform="rotate(9 33 30)"/><rect x="15" y="8" width="17" height="17" rx="4" fill="#26221F" transform="rotate(-7 23 16)"/></g><path d="M11 28 H14 M29 26 H32 M19 12 H22" stroke="#9B918B" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"/>`,
+    popping: `<ellipse cx="24" cy="42" rx="17" ry="3" fill="#3A2418" fill-opacity=".12"/>${ball(15, 31, 8.5, "#FF6B86")}${ball(33, 30, 8.5, "#FF8FA3")}${ball(24, 16, 8.5, "#FF5C7C")}<circle cx="24" cy="16" r="8.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>`
+  }[id];
+  return `<svg viewBox="0 0 48 48" width="${px}" height="${px}" aria-hidden="true" focusable="false" style="display:block;flex:none">${art}</svg>`;
+}
+function renderHeroArt() {
+  const root = $("heroArt");
+  const img3d = CONFIG.HERO_MODE === "image";
+  if (!$("heroStage")) {
+    root.innerHTML = `
+      ${img3d ? "" : `<div style="position:absolute;inset:6% 4% 4% 4%;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:linear-gradient(145deg,#CDB4F6,#FFD3B8 70%,#FFE9D2)"></div>`}
+      <div id="heroStage" style="position:absolute;inset:0"><div class="cupfloat" style="position:absolute;left:50%;top:5%;height:90%;aspect-ratio:120/190;margin-left:-23.7%">${cupSVG(VIS.b1, { tops: ["pearl"] }).replace("<svg ", '<svg style="height:100%;width:100%;filter:drop-shadow(0 14px 14px rgba(107,79,168,.28))" ')}</div></div>
+      <div id="heroChips" style="pointer-events:none"></div>`;
+    if (img3d) {
+      // AI-generated floating visual; the drawn cup stays if the picture cannot load
+      const im = new Image(); im.id = "heroPhoto"; im.alt = "Floating bubble tea with a splash (AI-generated sample visual)"; im.decoding = "async"; im.fetchPriority = "high";
+      im.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
+      im.onload = () => { const w = document.createElement("div"); w.className = "herofloat"; w.style.cssText = "position:absolute;inset:0"; w.appendChild(im); $("heroStage").innerHTML = ""; $("heroStage").appendChild(w); $("heroStage").dataset.mode = "image"; };
+      im.src = CONFIG.HERO_IMG;
+      root.addEventListener("pointermove", (e) => { if (e.pointerType === "touch" || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const r = root.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5, p = $("heroPhoto"); if (p) p.style.transform = `translate(${x * -14}px,${y * -10}px) scale(1.03)`; });
+      root.addEventListener("pointerleave", () => { const p = $("heroPhoto"); if (p) p.style.transform = ""; });
+    }
+  }
+  $("heroChips").innerHTML = `
+    <span class="hchip" style="left:0;top:30%;animation-delay:.3s">${esc(tr("sizeL"))}</span>
+    <span class="hchip" style="right:0;top:46%;animation-delay:1.1s;color:#6B4FA8">50% ${esc(tr("sugarWord"))}</span>
+    <span class="hchip" style="left:6%;bottom:12%;animation-delay:1.9s">+ ${esc(topOf("pearl").n[L[state.lang]])}</span>
+    ${img3d ? `<span style="position:absolute;right:4px;bottom:0;font-size:10px;font-weight:800;color:#6b5446;background:rgba(255,255,255,.85);border-radius:999px;padding:2px 8px">${esc(tr("heroAi"))}</span>` : ""}`;
+}
+
+/* ============ STATE ============ */
+const state = { lang: "en", cat: "milk", bag: [], opt: null };
+const $ = (id) => document.getElementById(id);
+const rm = (n) => "RM " + n.toFixed(2);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nameOf = (it) => it.n[L[state.lang]];
+const topOf = (id) => TOPPINGS.find((x) => x.id === id);
+
+/* ============ PICKUP ESTIMATE ============ */
+function pickupRange(count) {
+  const lo = CONFIG.PREP_BASE + CONFIG.PREP_PER_ITEM * count;
+  return `${lo}-${lo + CONFIG.PREP_RANGE} ${tr("min")}`;
+}
+
+/* ============ RENDER ============ */
+function applyStatic() {
+  document.documentElement.lang = state.lang === "zh" ? "zh-Hans" : state.lang === "bm" ? "ms" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = tr(el.dataset.i18nPh); });
+  document.querySelectorAll("#langSwitch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+  $("pickExample").textContent = `2 ${tr("drinks")}: ${pickupRange(2)}`;
+  $("optConfirmLabel").textContent = state.opt && state.opt.editKey ? tr("saveChanges") : tr("addBag");
+  renderHeroArt();
+}
+
+function renderTabs() {
+  $("catTabs").innerHTML = CATS.map((c) => `<button type="button" role="tab" aria-pressed="${c === state.cat}" data-cat="${c}" class="pill shadow-sm">${esc(tr("cat_" + c))}</button>`).join("");
+}
+
+function itemCard(it, compact) {
+  return `<article class="card ${compact ? "p-2.5" : "p-3 flex gap-3 items-center"}">
+    ${drinkArt(compact ? "w-full aspect-square rounded-2xl mb-2" : "w-24 h-24 rounded-2xl shrink-0", it)}
+    <div class="min-w-0 flex-1 ${compact ? "" : "self-stretch flex flex-col"}">
+      <h3 class="font-display font-bold text-[17px] leading-tight">${esc(nameOf(it))}</h3>
+      ${compact ? "" : `<p class="text-[13px] text-ink/70 leading-snug mt-0.5">${esc(it.d[L[state.lang]])}</p>`}
+      <div class="flex items-center justify-between gap-2 ${compact ? "mt-1.5" : "mt-auto pt-2"}">
+        <span class="font-extrabold text-sugar">${rm(it.price)}</span>
+        <button type="button" class="btn btn-peach !min-h-[40px] !px-3.5 text-sm" data-add="${it.id}">${esc(tr("add"))}</button>
+      </div>
+    </div></article>`;
+}
+
+function renderMenu() {
+  const grid = $("menuGrid");
+  if (state.cat === "top") {
+    grid.innerHTML = `<p class="sm:col-span-2 lg:col-span-3 text-sm text-ink/70">${esc(tr("topNote"))}</p>` +
+      TOPPINGS.map((p) => `<article class="card p-3 flex items-center gap-3"><div class="imgbox w-16 h-16 rounded-2xl shrink-0" style="background:${CAT_GRAD.top}">${topIcon(p.id, 46)}</div><div class="flex-1 font-display font-bold text-[17px]">${esc(p.n[L[state.lang]])}</div><span class="font-extrabold text-sugar">+${rm(p.price)}</span></article>`).join("");
+  } else {
+    grid.innerHTML = ITEMS.filter((i) => i.cat === state.cat).map((i) => itemCard(i, false)).join("");
+  }
+  $("popGrid").innerHTML = ITEMS.filter((i) => i.pick).map((i) => itemCard(i, true)).join("");
+}
+
+/* ============ OPTIONS POPUP ============ */
+function lineKey(l) { return [l.id, l.size, l.ice, l.sugar, [...l.tops].sort().join("+"), l.note].join("|"); }
+function unitPrice(item, o) {
+  return item.price + (o.size === "L" ? CONFIG.SIZE_L_EXTRA : 0) + o.tops.reduce((s, id) => s + topOf(id).price, 0);
+}
+function optionText(l) {
+  const parts = [l.size === "L" ? tr("sizeL") : tr("sizeM"), tr("ice_" + l.ice), `${l.sugar}% ${tr("sugarWord")}`];
+  l.tops.forEach((id) => parts.push("+" + topOf(id).n[L[state.lang]]));
+  return parts.join(", ");
+}
+function openOptions(itemId, editKey) {
+  const item = ITEMS.find((i) => i.id === itemId);
+  const existing = editKey ? state.bag.find((l) => lineKey(l) === editKey) : null;
+  state.opt = { item, editKey: existing ? editKey : null, qty: existing ? existing.qty : 1, size: existing ? existing.size : "M", ice: existing ? existing.ice : "normal", sugar: existing ? existing.sugar : CONFIG.SUGAR_DEFAULT, tops: existing ? [...existing.tops] : [], note: existing ? existing.note : "" };
+  $("optNote").value = state.opt.note;
+  renderOptions();
+  applyStatic();
+  openModal("optModal");
+}
+function renderOptions() {
+  const o = state.opt, item = o.item;
+  $("optName").textContent = nameOf(item);
+  $("optPrice").textContent = rm(item.price);
+  $("optImg").style.background = CAT_GRAD[item.cat];
+  $("optImg").innerHTML = `${photoImg(item, true)}<span class="ph">${esc(tr("samplePhoto"))}</span>`;
+  $("optQty").textContent = o.qty;
+  const radio = (grp, val, label) => `<button type="button" role="radio" aria-checked="${o[grp] === val}" data-grp="${grp}" data-val="${val}" class="chip pill">${esc(label)}</button>`;
+  $("optGroups").innerHTML = `
+    <div><p class="font-extrabold mb-2">${esc(tr("size"))}</p><div class="flex flex-wrap gap-2" role="radiogroup">${radio("size", "M", tr("sizeM"))}${radio("size", "L", tr("sizeL") + " +" + rm(CONFIG.SIZE_L_EXTRA))}</div></div>
+    <div><p class="font-extrabold mb-2">${esc(tr("ice"))}</p><div class="flex flex-wrap gap-2" role="radiogroup">${ICES.map((i) => radio("ice", i, tr("ice_" + i))).join("")}</div></div>
+    <div><p class="font-extrabold mb-2">${esc(tr("sugar"))}</p><div class="flex flex-wrap gap-2" role="radiogroup">${SUGARS.map((s) => radio("sugar", s, s + "%")).join("")}</div></div>
+    <div><p class="font-extrabold mb-2">${esc(tr("toppings"))}</p><div class="grid grid-cols-2 gap-2">${TOPPINGS.map((p) => `<button type="button" role="checkbox" aria-checked="${o.tops.includes(p.id)}" data-top="${p.id}" class="chip pill !whitespace-normal !text-left !rounded-2xl !py-2 flex items-center gap-2">${topIcon(p.id, 32)}<span class="leading-tight">${esc(p.n[L[state.lang]])}<br><span class="text-xs font-bold opacity-70">+${rm(p.price)}</span></span></button>`).join("")}</div></div>`;
+  $("optTotal").textContent = rm(unitPrice(item, o) * o.qty);
+}
+function confirmOptions() {
+  const o = state.opt;
+  const line = { id: o.item.id, size: o.size, ice: o.ice, sugar: o.sugar, tops: [...o.tops], note: $("optNote").value.trim(), qty: o.qty };
+  if (o.editKey) state.bag = state.bag.filter((l) => lineKey(l) !== o.editKey);
+  const same = state.bag.find((l) => lineKey(l) === lineKey(line));
+  if (same) same.qty += line.qty; else state.bag.push(line);
+  closeModal("optModal");
+  renderBag();
+  toast(tr("added"));
+  const b = $("headerBadge"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+}
+
+/* ============ BAG ============ */
+const itemOf = (l) => ITEMS.find((i) => i.id === l.id);
+const bagCount = () => state.bag.reduce((s, l) => s + l.qty, 0);
+const bagTotal = () => state.bag.reduce((s, l) => s + unitPrice(itemOf(l), l) * l.qty, 0);
+
+function renderBag() {
+  const n = bagCount();
+  $("headerBadge").textContent = n;
+  const mb = $("mnavBadge"); mb.textContent = n; mb.classList.toggle("hidden", n === 0);
+  const list = $("bagList");
+  if (!n) {
+    list.innerHTML = `<div class="text-center py-10"><div class="mx-auto w-20 h-28" aria-hidden="true">${cupSVG(VIS.m1, { ice: "normal" })}</div><p class="font-bold mt-2">${esc(tr("empty"))}</p><button type="button" id="emptyBrowse" class="btn btn-main mt-4">${esc(tr("browse"))}</button></div>`;
+  } else {
+    list.innerHTML = state.bag.map((l) => {
+      const it = itemOf(l), k = lineKey(l);
+      return `<div class="card p-3" data-k="${esc(k)}">
+        <div class="flex justify-between gap-2"><div class="flex gap-3 min-w-0">${drinkArt("w-14 h-14 rounded-xl shrink-0", it)}<div class="min-w-0"><p class="font-display font-bold text-[17px] leading-tight">${esc(nameOf(it))}</p><p class="text-xs text-ink/70 mt-0.5">${esc(optionText(l))}</p>${l.note ? `<p class="text-xs text-ink/70 break-words">${esc(tr("m_note"))}: ${esc(l.note)}</p>` : ""}</div></div><p class="font-extrabold shrink-0">${rm(unitPrice(it, l) * l.qty)}</p></div>
+        <div class="flex items-center justify-between mt-2">
+          <div class="flex items-center gap-2 bg-cream rounded-full p-0.5"><button type="button" data-q="-1" class="w-9 h-9 rounded-full bg-white font-extrabold" aria-label="-">−</button><span class="w-5 text-center font-extrabold">${l.qty}</span><button type="button" data-q="1" class="w-9 h-9 rounded-full bg-taro font-extrabold" aria-label="+">+</button></div>
+          <div class="flex gap-1"><button type="button" data-edit="1" class="text-sm font-extrabold text-taroD px-3 min-h-[40px]">${esc(tr("edit"))}</button><button type="button" data-rm="1" class="text-sm font-extrabold text-[#8F2D22] px-3 min-h-[40px]">${esc(tr("remove"))}</button></div>
+        </div></div>`;
+    }).join("");
+  }
+  $("bagCheckout").classList.toggle("hidden", !n);
+  $("bagFoot").classList.toggle("hidden", !n);
+  $("bagSubtotal").textContent = rm(bagTotal());
+  $("bagEst").textContent = n ? pickupRange(n) : "";
+}
+
+/* ============ WHATSAPP MESSAGE ============ */
+function genRef() {
+  const d = new Date(), p = (x) => String(x).padStart(2, "0");
+  return `${CONFIG.REF_PREFIX}-${p(d.getMonth() + 1)}${p(d.getDate())}-${String(Math.floor(Math.random() * 900) + 100)}`;
+}
+function buildMessage(ref) {
+  const n = bagCount();
+  const name = $("custName").value.trim(), phone = $("custPhone").value.trim();
+  const items = state.bag.map((l) => {
+    const it = itemOf(l);
+    return `- ${l.qty}x ${nameOf(it)} (${optionText(l)}) — ${rm(unitPrice(it, l) * l.qty)}` + (l.note ? `\n  ${tr("m_note")}: ${l.note}` : "");
+  }).join("\n");
+  return [
+    `*${CONFIG.SHOP_NAME} — ${tr("m_title")}*`,
+    `${tr("m_ref")}: ${ref}`,
+    "",
+    `*${tr("m_customer")}:* ${name}` + (phone ? `\n*${tr("m_phone")}:* ${phone}` : ""),
+    `*${tr("m_pickup")}:* ${tr("m_pickupVal")}`,
+    `*${tr("m_est")}:* ${pickupRange(n)}`,
+    tr("pickEstNote"),
+    "",
+    `*${tr("m_items")}:*`,
+    items,
+    "",
+    `*${tr("m_sub")}: ${rm(bagTotal())}*`,
+    "",
+    tr("m_demo")
+  ].join("\n");
+}
+function reviewOrder() {
+  const err = $("bagError");
+  err.classList.add("hidden");
+  if (!state.bag.length) { err.textContent = tr("errEmpty"); err.classList.remove("hidden"); return; }
+  if (!$("custName").value.trim()) { err.textContent = tr("errName"); err.classList.remove("hidden"); $("custName").focus(); return; }
+  if (!state.ref) state.ref = genRef();
+  const msg = buildMessage(state.ref);
+  $("sumText").textContent = msg;
+  $("sendWa").href = `${CONFIG.WA_BASE}?text=${encodeURIComponent(msg)}`;
+  openModal("sumModal");
+}
+
+/* ============ MODALS / HELPERS ============ */
+let lastFocus = null;
+function openModal(id) {
+  lastFocus = document.activeElement;
+  $(id).classList.add("open"); $(id).setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(id) {
+  $(id).classList.remove("open"); $(id).setAttribute("aria-hidden", "true");
+  if (!document.querySelector(".modal.open")) document.body.style.overflow = "";
+  if (id === "bagModal" || id === "optModal") state.ref = null;
+}
+let toastTimer;
+function toast(msg) {
+  const el = $("toast"); el.textContent = msg; el.style.opacity = 1;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (el.style.opacity = 0), 1600);
+}
+function setLang(l) {
+  state.lang = l; state.ref = null;
+  try { sessionStorage.setItem("bcLang", l); } catch (e) {}
+  applyStatic(); renderTabs(); renderMenu(); renderBag();
+  if (state.opt && $("optModal").classList.contains("open")) renderOptions();
+  if ($("sumModal").classList.contains("open")) reviewOrder();
+  const hl = $("hsCtaLink"); if (hl) hl.href = `${CONFIG.HS_WA_BASE}?text=${encodeURIComponent(CONFIG.HS_WA_TEXT)}`;
+}
+
+/* ============ EVENTS ============ */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button, a");
+  if (!t) return;
+  if (t.dataset.lang) return setLang(t.dataset.lang);
+  if (t.dataset.cat) { state.cat = t.dataset.cat; renderTabs(); renderMenu(); return; }
+  if (t.dataset.add) return openOptions(t.dataset.add);
+  if (t.dataset.grp) { state.opt[t.dataset.grp] = t.dataset.grp === "sugar" ? Number(t.dataset.val) : t.dataset.val; return renderOptions(); }
+  if (t.dataset.top) { const a = state.opt.tops, i = a.indexOf(t.dataset.top); i < 0 ? a.push(t.dataset.top) : a.splice(i, 1); return renderOptions(); }
+  const row = t.closest("[data-k]");
+  if (row) {
+    const l = state.bag.find((x) => lineKey(x) === row.dataset.k);
+    if (t.dataset.q && l) { l.qty += Number(t.dataset.q); if (l.qty < 1) state.bag = state.bag.filter((x) => x !== l); return renderBag(); }
+    if (t.dataset.rm) { state.bag = state.bag.filter((x) => x !== l); return renderBag(); }
+    if (t.dataset.edit) { closeModal("bagModal"); return openOptions(l.id, row.dataset.k); }
+  }
+  switch (t.id) {
+    case "optClose": return closeModal("optModal");
+    case "optMinus": state.opt.qty = Math.max(1, state.opt.qty - 1); return renderOptions();
+    case "optPlus": state.opt.qty = Math.min(20, state.opt.qty + 1); return renderOptions();
+    case "optConfirm": return confirmOptions();
+    case "openBagHeader": case "mnavBag": renderBag(); return openModal("bagModal");
+    case "bagClose": return closeModal("bagModal");
+    case "emptyBrowse": closeModal("bagModal"); return $("menu").scrollIntoView();
+    case "reviewBtn": return reviewOrder();
+    case "sumClose": case "sumBack": return closeModal("sumModal");
+    case "hsCtaClose": $("hsCta").classList.remove("show"); $("hsCta").classList.add("hidden"); try { sessionStorage.setItem("bcCtaClosed", "1"); } catch (x) {} return;
+  }
+});
+["optBackdrop:optModal", "bagBackdrop:bagModal", "sumBackdrop:sumModal"].forEach((p) => { const [b, m] = p.split(":"); $(b).addEventListener("click", () => closeModal(m)); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  ["sumModal", "optModal", "bagModal"].some((m) => { if ($(m).classList.contains("open")) { closeModal(m); return true; } });
+});
+// highlight bottom nav by section
+const secs = ["menu", "how", "pickup"];
+function navHighlight() {
+  let cur = "";
+  secs.forEach((s) => { const r = $(s).getBoundingClientRect(); if (r.top < innerHeight * 0.4) cur = s; });
+  document.querySelectorAll("#mnav [data-sec]").forEach((a) => a.classList.toggle("on", a.dataset.sec === cur));
+}
+addEventListener("scroll", navHighlight, { passive: true });
+
+/* ============ INIT ============ */
+(function init() {
+  $("brandName").textContent = CONFIG.SHOP_NAME;
+  $("heroLoc").textContent = CONFIG.LOCATION; $("pickLoc").textContent = CONFIG.LOCATION;
+  $("logoCup").innerHTML = cupSVG(VIS.b2, { tops: ["pearl"] }).replace("<svg ", '<svg style="height:86%;width:auto" ');
+  let lang = "en", closed = false;
+  try { lang = sessionStorage.getItem("bcLang") || "en"; closed = sessionStorage.getItem("bcCtaClosed") === "1"; } catch (e) {}
+  if (!closed) setTimeout(() => { const c = $("hsCta"); c.classList.remove("hidden"); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("show"))); }, 5000);
+  setLang(["en", "bm", "zh"].includes(lang) ? lang : "en");
+  navHighlight();
+})();
+</script>
+
+<!-- 3D hero: Three.js bundled locally (vendor/hero3d.js), no CDN needed. If it cannot run, the drawn cup stays. -->
+<script src="vendor/hero3d.js"></script>
+<script>try { if (CONFIG.HERO_MODE === "3d" && window.BobaHero) window.BobaHero.mount(document.getElementById("heroStage")); } catch (e) {}</script>
+</body>
+</html>
